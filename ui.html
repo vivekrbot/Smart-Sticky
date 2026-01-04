@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body {
+      font-family: Inter, sans-serif;
+      padding: 16px;
+    }
+
+    h2 {
+      margin-bottom: 12px;
+    }
+
+    .label {
+      font-size: 13px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .colors {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .color {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      box-sizing: border-box;
+    }
+
+    .color.selected {
+      border: 2px solid #000;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      background: #3d3d3d;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tagline {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #888;
+    }
+  
+    .tagnote {
+      text-align: left;
+      font-size: 12px;
+      color: #000;
+    }
+
+  </style>
+</head>
+
+<body>
+  <h2>Create a Sticky Note</h2>
+
+  <span class="label">Choose Sticky Color</span>
+
+  <div class="colors">
+    <div class="color selected" data-color="#FFF59D" style="background:#FFF59D"></div>
+    <div class="color" data-color="#F8BBD0" style="background:#F8BBD0"></div>
+    <div class="color" data-color="#FFCC80" style="background:#FFCC80"></div>
+    <div class="color" data-color="#B9F6CA" style="background:#B9F6CA"></div>
+    <div class="color" data-color="#90CAF9" style="background:#90CAF9"></div>
+  </div>
+
+  <button id="create">Create Sticky</button>
+
+  <div class="tagline">
+    Created by &nbsp; <div class="tagnote">@itsvivek.design</div>
+  </div>
+
+  <script>
+    let selectedColor = "#FFF59D";
+
+    document.querySelectorAll(".color").forEach((el) => {
+      el.onclick = () => {
+        document.querySelectorAll(".color").forEach(c => c.classList.remove("selected"));
+        el.classList.add("selected");
+        selectedColor = el.dataset.color;
+      };
+    });
+
+    document.getElementById("create").onclick = () => {
+      parent.postMessage(
+        {
+          pluginMessage: {
+            type: "create-sticky",
+            color: selectedColor
+          }
+        },
+        "*"
+      );
+    };
+  </script>
+</body>
+</html>
